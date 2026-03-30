@@ -1,0 +1,173 @@
+ /* Estilos generales */
+ body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+/* Hero Section */
+/* Hero Section */
+.hero {
+
+padding: 5px 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-top: 20px;
+margin-bottom: 40px;
+border-radius: 10px;
+max-width: 1300px;
+margin-left: auto;
+margin-right: auto;
+}
+
+.hero img {
+    max-width: 110%;
+    margin-left: -20px;
+}
+
+.hero h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+/* Features Section */
+.features {
+    background-color: #00a3e0;
+    color: white;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.features div {
+    font-size: 18px;
+}
+
+.features i {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+/* Products Section */
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 20px;
+}
+
+.product {
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.product img {
+    width: 200px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.product h3 {
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.product .old-price {
+    color: #999;
+    text-decoration: line-through;
+}
+
+.product .new-price {
+    color: #00a3e0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.product button {
+    margin-top: 10px;
+    background-color: #ff6a00;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background-color: #e55e00;
+}
+
+/* Footer */
+footer {
+    background-color: #f3f4f6;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: space-around;
+    text-align: left;
+}
+
+footer div {
+    flex: 1;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer ul li {
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 14px;
+    color: #777;
+}
+
+.social-icons a {
+    margin-right: 10px;
+    color: #333;
+    font-size: 20px;
+}
+
+.footer-logos img {
+    margin-right: 15px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+}
+
+/* Diseño Responsivo */
+@media (max-width: 1024px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        flex-direction: column;
+    }
+}

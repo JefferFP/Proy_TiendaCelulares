@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro e Iniciar Sesión</title>
+    <link rel="stylesheet" href="/css/navbar.css" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .form-container {
+            border: 2px solid #17a2b8;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+        }
+        .section-title, h3 {
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <img src="img/logocelu.png" alt="Phone logo" th:src="@{/img/logocelu.png}">
+            <span>PhoneStore</span>
+        </div>
+        <nav>
+            <a href="#" th:href="@{/productos}">Comprar <i class="fas fa-shopping-cart"></i></a>
+            <a href="#" th:href="@{/nosotros}">Nosotros <i class="fas fa-star" style="color: #ffcc00;"></i></a>
+            <a href="#" th:href="@{/faq}">Preguntas Frecuentes <i class="fas fa-question-circle" style="color: #999;"></i></a>
+            <a href="#" th:href="@{/contacto}">Contacto <i class="fas fa-phone" style="color: #4a6efb;"></i></a>
+        </nav>
+        <div class="icons">
+            <a href="#"><i class="fas fa-user-circle"></i></a>
+            <a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i><span id="cart-count">0</span></a>
+        </div>
+    </div>
+</header>
+
+<div class="container mt-5">
+    <h2 class="text-center section-title mb-4">Registro e Iniciar Sesión</h2>
+
+    <!-- Mostrar errores o mensajes de éxito -->
+
+    <div th:if="${success}" class="alert alert-success text-center">
+        <span th:text="${success}"></span>
+    </div>
+
+    <div th:if="${error != null}" class="alert alert-danger text-center">
+        <p th:text="${error}"></p>
+    </div>
+    <div class="row">
+        <!-- Columna para el formulario de registro -->
+        <div class="col-md-6">
+            <div class="form-container">
+                <h3 class="text-center">Registrarse</h3>
+                <form th:action="@{/registro/guardar}" method="POST">
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombres</label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="apellido" class="form-label">Apellidos</label>
+                        <input type="text" class="form-control" id="apellido" name="apellido" placeholder="Ingrese su apellido" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="celular" class="form-label">Celular</label>
+                        <input type="text" class="form-control" id="celular" name="celular" placeholder="Ingrese su celular" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Correo Electrónico</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Ingrese su correo electrónico" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dni" class="form-label">DNI / CE</label>
+                        <input type="text" class="form-control" id="dni" name="dni" placeholder="Ingrese su DNI" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nombre de Usuario</label>
+                        <input type="text" class="form-control" id="username" name="username" placeholder="Ingrese su nombre de usuario" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Ingrese su contraseña" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm-password" class="form-label">Confirmar Contraseña</label>
+                        <input type="password" class="form-control" id="confirm-password" name="confirm-password" placeholder="Confirme su contraseña" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Registrarse</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Columna para el formulario de inicio de sesión -->
+        <div class="col-md-6">
+            <div class="form-container">
+                <h3 class="text-center">Iniciar Sesión</h3>
+                <form th:action="@{/login}" method="POST">
+                    <div class="mb-3">
+                        <label for="login-username" class="form-label">Nombre de Usuario</label>
+                        <input type="text" class="form-control" id="login-username" name="username" placeholder="Ingrese su nombre de usuario" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-password" class="form-label">Contraseña</label>
+                        <input type="password" class="form-control" id="login-password" name="password" placeholder="Ingrese su contraseña" required>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Iniciar Sesión</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-light py-4 mt-4 w-100">
+    <div class="container-fluid px-0">
+        <div class="row mx-0">
+            <div class="col-md-3">
+                <img src="img/logocelu.png" alt="Catapu logo" th:src="@{/img/logocelu.png}" class="mb-2">
+                <p>La revolución del iPhone usado está aquí. iPhones importados con garantía y operativos al 100%.</p>
+                <p class="font-weight-bold text-warning">Empresa Peruana</p>
+            </div>
+            <div class="col-md-3">
+                <h4>Sobre Catapu</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Acerca de Catapu</a></li>
+                    <li><a href="#">Estados de uso</a></li>
+                    <li><a href="#">Envíos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h4>Recursos Externos</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Homologación de celulares</a></li>
+                    <li><a href="#">Consulta IMEI</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                    <li><a href="#">Comprobantes electrónicos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h4>Contacto</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Preguntas frecuentes</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="bg-dark text-white text-center py-3 w-100">
+        <p>© 2024 PhoneStore S.A.C. Todos los derechos reservados.</p>
+        <div>
+            <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+            <a href="https://www.instagram.com" target="_blank" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+            <a href="https://www.tiktok.com" target="_blank" class="me-3"><i class="fab fa-tiktok fa-2x"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

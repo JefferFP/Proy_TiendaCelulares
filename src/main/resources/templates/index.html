@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catapu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/css/navbar.css}">
+  <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+  <div class="navbar">
+    <div class="logo">
+      <img th:src="@{/img/logocelu.png}" alt="PhoneStore logo">
+      <span>PhoneStore</span>
+    </div>
+    <nav>
+      <a th:href="@{/productos}">Comprar <i class="fas fa-shopping-cart"></i></a>
+      <a th:href="@{/nosotros}">Nosotros <i class="fas fa-star" style="color: #ffcc00;"></i></a>
+      <a th:href="@{/faq}">Preguntas Frecuentes <i class="fas fa-question-circle" style="color: #999;"></i></a>
+      <a th:href="@{/contacto}">Contacto <i class="fas fa-phone" style="color: #4a6efb;"></i></a>
+    </nav>
+
+    <div class="icons">
+      <div th:if="${session.usuarioLogueado != null}">
+        <a th:text="'Bienvenido, ' + ${session.usuarioLogueado.username}"></a>
+        <a th:href="@{/logout}">Cerrar Sesión <i class="fas fa-sign-out-alt"></i></a>
+      </div>
+      <div th:if="${session.usuarioLogueado == null}">
+        <a th:href="@{/login}">Iniciar Sesión <i class="fas fa-user-circle"></i></a>
+      </div>
+      <a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>El iPhone que deseabas,<br> a un precio que <span>no imaginabas.</span></h1>
+    <button>Quiero mi iPhone</button>
+  </div>
+  <div class="hero-images">
+    <img th:src="@{/img/heroimagen.png}" alt="iPhone image 1">
+  </div>
+</section>
+
+<!-- Info Section -->
+<section class="info-section">
+  <div>
+    <i class="fas fa-award"></i>
+    <span>1 año de garantía</span>
+  </div>
+  <div>
+    <i class="fas fa-handshake"></i>
+    <span>Mayores importadores de iPhones usados del Perú</span>
+  </div>
+  <div>
+    <i class="fas fa-box-open"></i>
+    <span>Envíos gratis</span>
+  </div>
+</section>
+
+<!-- Products Section -->
+<section class="products">
+  <h2>¿Selfies increíbles <i class="fas fa-camera"></i> o rendimiento para juegos <i class="fas fa-trophy"></i>?</h2>
+  <p>Encuentra el iPhone que se adapta más a tu estilo de vida. <span>Vamos >></span></p>
+
+  <div class="product-grid">
+    <!-- Producto 1 -->
+    <div class="product-item">
+      <img src="https://catapu.com/wp-content/uploads/2024/01/12-pro-1-600x600.jpg" alt="iPhone 12 Pro">
+      <h3>iPhone 12 Pro</h3>
+      <p>S/2,000.00</p>
+      <div class="price">S/1,749.00</div>
+      <button>Lo Quiero</button>
+    </div>
+
+    <!-- Producto 2 -->
+    <div class="product-item">
+      <img src="https://catapu.com/wp-content/uploads/2024/01/11.png" alt="iPhone 11">
+      <h3>iPhone 11</h3>
+      <p>S/1,100.00</p>
+      <div class="price">S/849.00</div>
+      <button>Lo Quiero</button>
+    </div>
+
+    <!-- Producto 3 -->
+    <div class="product-item">
+      <img src="https://catapu.com/wp-content/uploads/2024/01/14.png" alt="iPhone 14">
+      <h3>iPhone 14</h3>
+      <p>S/3,999.00</p>
+      <div class="price">S/2,099.00</div>
+      <button>Lo Quiero</button>
+    </div>
+
+    <!-- Producto 4 -->
+    <div class="product-item">
+      <img src="https://catapu.com/wp-content/uploads/2024/01/12-mini-600x600.png?crop=1" alt="iPhone 12 Mini">
+      <h3>iPhone 12 Mini</h3>
+      <p>S/1,600.00</p>
+      <div class="price">S/1,249.00</div>
+      <button>Lo Quiero</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div>
+      <img th:src="@{/img/logocelu.png}" alt="Phone logo">
+      <p>La revolución del iPhone usado está aquí. iPhones importados con garantía y operativos al 100%.</p>
+      <p class="text-orange-500 font-bold">Empresa Peruana</p>
+    </div>
+
+    <div>
+      <h4>Sobre Catapu</h4>
+      <ul>
+        <li><a href="#">Acerca de Catapu</a></li>
+        <li><a href="#">Estados de uso</a></li>
+        <li><a href="#">Envíos</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Recursos Externos</h4>
+      <ul>
+        <li><a href="#">Homologación de celulares</a></li>
+        <li><a href="#">Consulta IMEI</a></li>
+        <li><a href="#">Trabaja con nosotros</a></li>
+        <li><a href="#">Comprobantes electrónicos</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 PhoneStore S.A.C. Todos los derechos reservados.</p>
+    <div>
+      <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+      <a href="https://www.instagram.com" target="_blank" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+      <a href="https://www.tiktok.com" target="_blank" class="me-3"><i class="fab fa-tiktok fa-2x"></i></a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

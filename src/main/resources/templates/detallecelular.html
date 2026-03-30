@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Producto</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/detallecelular.css">
+</head>
+<body>
+<!-- Navbar -->
+<header>
+  <div class="navbar">
+    <div class="logo">
+      <img th:src="@{/img/logocelu.png}" alt="PhoneStore logo">
+      <span>PhoneStore</span>
+    </div>
+    <nav>
+      <a th:href="@{/productos}">Comprar <i class="fas fa-shopping-cart"></i></a>
+      <a th:href="@{/nosotros}">Nosotros <i class="fas fa-star" style="color: #ffcc00;"></i></a>
+      <a th:href="@{/faq}">Preguntas Frecuentes <i class="fas fa-question-circle" style="color: #999;"></i></a>
+      <a th:href="@{/contacto}">Contacto <i class="fas fa-phone" style="color: #4a6efb;"></i></a>
+    </nav>
+
+    <div class="icons">
+      <div th:if="${session.usuarioLogueado != null}">
+        <a th:text="'Bienvenido, ' + ${session.usuarioLogueado.username}"></a>
+        <a th:href="@{/logout}">Cerrar Sesión <i class="fas fa-sign-out-alt"></i></a>
+      </div>
+      <div th:if="${session.usuarioLogueado == null}">
+        <a th:href="@{/login}">Iniciar Sesión <i class="fas fa-user-circle"></i></a>
+      </div>
+      <a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Product Image -->
+  <div class="product-image">
+    <img th:src="${producto.imagenUrl}" th:alt="${producto.nombre}">
+  </div>
+
+  <!-- Product Details -->
+  <div class="product-details">
+    <h1 th:text="${producto.nombre}"></h1>
+    <p th:text="'Capacidad: ' + ${producto.capacidad}"></p>
+    <p th:text="'Color: ' + ${producto.color}"></p>
+    <p th:text="'Precio: S/ ' + ${producto.precio}"></p>
+
+    <!-- Botones para comprar -->
+    <div class="purchase-buttons">
+      <!-- Formulario para añadir al carrito -->
+      <form th:action="@{/carrito/agregar}" method="POST">
+        <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
+        <button type="submit" style="background-color: #ff6a00; color: white;">Añadir al Carrito</button>
+      </form>
+      <button class="buy-now">Comprar Ahora</button>
+    </div>
+  </div>
+</div>
+
+<div class="what-includes">
+  <img th:src="@{/img/imgdetalle.png}" alt="Qué incluye tu compra">
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <!-- Logo y Descripción -->
+    <div>
+      <img th:src="@{/img/logocelu.png}" alt="Phone logo">
+      <p>La revolución del iPhone usado está aquí. iPhones importados con garantía y operativos al 100%.</p>
+      <p class="text-orange-500 font-bold">Empresa Peruana</p>
+    </div>
+
+    <!-- Links -->
+    <div>
+      <h4>Sobre Catapu</h4>
+      <ul>
+        <li><a href="#">Acerca de Catapu</a></li>
+        <li><a href="#">Estados de uso</a></li>
+        <li><a href="#">Envíos</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Recursos Externos</h4>
+      <ul>
+        <li><a href="#">Homologación de celulares</a></li>
+        <li><a href="#">Consulta IMEI</a></li>
+        <li><a href="#">Trabaja con nosotros</a></li>
+        <li><a href="#">Comprobantes electrónicos</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 PhoneStore S.A.C. Todos los derechos reservados.</p>
+    <div>
+      <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+      <a href="https://www.instagram.com" target="_blank" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+      <a href="https://www.tiktok.com" target="_blank" class="me-3"><i class="fab fa-tiktok fa-2x"></i></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="/css/navbar.css" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<!-- Navbar -->
+<header>
+    <div class="navbar">
+        <div class="logo">
+            <img th:src="@{/img/logocelu.png}" alt="PhoneStore logo">
+            <span>PhoneStore</span>
+        </div>
+        <nav>
+            <a th:href="@{/productos}">Comprar <i class="fas fa-shopping-cart"></i></a>
+            <a th:href="@{/nosotros}">Nosotros <i class="fas fa-star" style="color: #ffcc00;"></i></a>
+            <a th:href="@{/faq}">Preguntas Frecuentes <i class="fas fa-question-circle" style="color: #999;"></i></a>
+            <a th:href="@{/contacto}">Contacto <i class="fas fa-phone" style="color: #4a6efb;"></i></a>
+        </nav>
+
+        <div class="icons">
+            <div th:if="${session.usuarioLogueado != null}">
+                <a th:text="'Bienvenido, ' + ${session.usuarioLogueado.username}"></a>
+                <a th:href="@{/logout}">Cerrar Sesión <i class="fas fa-sign-out-alt"></i></a>
+            </div>
+            <div th:if="${session.usuarioLogueado == null}">
+                <a th:href="@{/login}">Iniciar Sesión <i class="fas fa-user-circle"></i></a>
+            </div>
+            <a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <h1 class="mb-4">Carrito de Compras</h1>
+
+    <!-- Tabla para mostrar los productos en el carrito -->
+    <table class="table table-bordered table-hover">
+        <thead class="thead-light">
+        <tr>
+            <th>Imagen</th>
+            <th>Producto</th>
+            <th>Capacidad</th>
+            <th>Color</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Precio Total</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Iterar sobre el carrito de compras -->
+        <tr th:each="producto : ${carrito}">
+            <td><img th:src="${producto.imagenUrl}" alt="Imagen de producto" class="img-thumbnail" style="width: 100px; height: 100px;"></td>
+            <td th:text="${producto.nombre}"></td>
+            <td th:text="${producto.capacidad}"></td>
+            <td th:text="${producto.color}"></td>
+            <td th:text="${producto.cantidad}"></td>
+            <td th:text="${producto.precio} + ' S/'"></td>
+            <td th:text="${producto.totalPorProducto} + ' S/'"></td>
+            <td>
+                <!-- Botones para incrementar y decrementar la cantidad -->
+                <form th:action="@{/carrito/incrementar}" method="POST" class="d-inline">
+                    <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
+                    <input type="hidden" name="action" value="increment">
+                    <button type="submit" class="btn btn-success btn-sm">+</button>
+                </form>
+                <form th:action="@{/carrito/decrementar}" method="POST" class="d-inline">
+                    <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
+                    <input type="hidden" name="action" value="decrement">
+                    <button type="submit" class="btn btn-warning btn-sm">-</button>
+                </form>
+                <!-- Botón para eliminar producto -->
+                <form th:action="@{/carrito/eliminar}" method="POST" class="d-inline">
+                    <input type="hidden" name="idProducto" th:value="${producto.idProducto}">
+                    <input type="hidden" name="action" value="remove">
+                    <button type="submit" class="btn btn-danger btn-sm">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Mostrar el total del carrito -->
+    <div class="alert alert-info text-right">
+        <h2>Total: S/ <span th:text="${total}"></span></h2>
+    </div>
+
+    <!-- Botón para continuar la compra y enlace para seguir comprando -->
+    <div class="text-right">
+        <!-- Mostrar mensajes de error -->
+        <div th:if="${error != null}" class="alert alert-danger">
+            <p th:text="${error}"></p>
+        </div>
+
+        <!-- Botón de compra -->
+        <form th:action="@{/checkout}" method="post">
+            <button type="submit" class="btn btn-primary btn-lg">Realizar Compra</button>
+        </form>
+
+        <!-- Enlace para seguir comprando -->
+        <a th:href="@{/productos}" class="btn btn-secondary btn-lg">Seguir Comprando</a>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="bg-light py-4 mt-4 w-100">
+    <div class="container-fluid px-0">
+        <div class="row mx-0">
+            <div class="col-md-3">
+                <img src="img/logocelu.png" alt="Catapu logo" class="mb-2" th:src="@{/img/logocelu.png}">
+                <p>La revolución del iPhone usado está aquí. iPhones importados con garantía y operativos al 100%.</p>
+                <p class="font-weight-bold text-warning">Empresa Peruana</p>
+            </div>
+            <div class="col-md-3">
+                <h4>Sobre Catapu</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Acerca de Catapu</a></li>
+                    <li><a href="#">Estados de uso</a></li>
+                    <li><a href="#">Envíos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h4>Recursos Externos</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Homologación de celulares</a></li>
+                    <li><a href="#">Consulta IMEI</a></li>
+                    <li><a href="#">Trabaja con nosotros</a></li>
+                    <li><a href="#">Comprobantes electrónicos</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h4>Contacto</h4>
+                <ul class="list-unstyled">
+                    <li><a href="#">Preguntas frecuentes</a></li>
+                    <li><a href="#">Términos y condiciones</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="bg-dark text-white text-center py-3 w-100">
+        <p>© 2024 PhoneStore S.A.C. Todos los derechos reservados.</p>
+        <div>
+            <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+            <a href="https://www.instagram.com" target="_blank" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+            <a href="https://www.tiktok.com" target="_blank" class="me-3"><i class="fab fa-tiktok fa-2x"></i></a>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.1/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

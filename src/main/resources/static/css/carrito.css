@@ -1,0 +1,60 @@
+/* Estilos para el footer */
+footer {
+    background-color: #f8f8f8;
+    padding: 40px 0;
+    color: #333;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
+.footer-content div {
+    width: 20%;
+}
+
+.footer-content h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #ff5a00;
+}
+
+.footer-content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-content ul li {
+    margin-bottom: 10px;
+}
+
+.footer-content ul li a {
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-content ul li a:hover {
+    color: #ff5a00;
+}
+
+.footer-bottom {
+    border-top: 1px solid #e7e7e7;
+    padding-top: 20px;
+    font-size: 14px;
+}
+
+.footer-bottom div img {
+    height: 40px;
+    margin-right: 10px;
+}
+
+.footer-bottom p {
+    margin-bottom: 10px;
+}

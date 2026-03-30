@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Compra</title>
+  <link rel="stylesheet" href="/css/navbar.css" th:href="@{/css/navbar.css}">
+  <link rel="stylesheet" href="/css/realizarcompra.css" th:href="@{/css/realizarcompra.css}">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome para los iconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Header -->
+<header class="bg-info text-white py-3">
+  <div class="container">
+    <h2 class="text-center"><i class="fas fa-lock"></i> COMPRA SEGURA</h2>
+  </div>
+</header>
+
+<div class="container mt-5">
+  <div class="row">
+    <!-- Columna de Formularios -->
+    <div class="col-md-8">
+      <!-- Datos Personales del Titular -->
+      <div class="form-container">
+        <form th:action="@{/procesarCompra}" th:object="${compraDTO}" method="POST">
+          <!-- Dirección de Envío -->
+          <div class="section-header">Dirección de envío</div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="departamento" class="form-label">Departamento</label>
+              <input type="text" class="form-control" id="departamento" th:field="*{departamento}" placeholder="Escribe tu departamento" required>
+            </div>
+            <div class="col-md-6">
+              <label for="provincia" class="form-label">Provincia</label>
+              <input type="text" class="form-control" id="provincia" th:field="*{provincia}" placeholder="Escribe tu provincia" required>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="distrito" class="form-label">Distrito</label>
+              <input type="text" class="form-control" id="distrito" th:field="*{distrito}" placeholder="Escribe tu distrito" required>
+            </div>
+            <div class="col-md-6">
+              <label for="direccion" class="form-label">Dirección de Envío</label>
+              <input type="text" class="form-control" id="direccion" th:field="*{direccion}" placeholder="Ej. Av. Principal 123, Piso 2" required>
+            </div>
+          </div>
+          <!-- Formulario de Pago -->
+          <div class="section-header">Forma de Pago</div>
+          <div class="payment-icons mb-3">
+            <i class="fab fa-cc-visa visa"></i>
+            <i class="fab fa-cc-mastercard mastercard"></i>
+            <i class="fab fa-cc-amex amex"></i>
+            <i class="fab fa-cc-diners-club diners"></i>
+          </div>
+          <div class="mb-3">
+            <label for="cardNumber" class="form-label">Número de Tarjeta</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="cardNumber" th:field="*{cardNumber}" placeholder="Número de tarjeta" required>
+              <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="expiryDate" class="form-label">Fecha de Expiración (MM/AA)</label>
+              <input type="text" class="form-control" id="expiryDate" th:field="*{expiryDate}" placeholder="MM/AA" required>
+            </div>
+            <div class="col-md-6">
+              <label for="cvv" class="form-label">CVV</label>
+              <input type="text" class="form-control" id="cvv" th:field="*{cvv}" placeholder="CVV" required>
+            </div>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" value="" id="terms-conditions" required>
+            <label class="form-check-label" for="terms-conditions">
+              He leído y estoy de acuerdo con los términos y condiciones
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary order-button">Realizar Pedido</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Columna Carrito de Compras -->
+    <div class="col-md-4">
+      <h2>Tus Productos</h2>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center" th:each="producto : ${carrito}">
+          <div>
+            <img th:src="${producto.imagenUrl}" th:alt="${producto.nombre}" width="50" class="me-3">
+            <strong th:text="${producto.nombre}"></strong> - <span th:text="${producto.capacidad}"></span> - <span th:text="${producto.color}"></span>
+          </div>
+          <span th:text="${producto.totalPorProducto} + ' S/'"></span>
+        </li>
+      </ul>
+      <!-- Total del carrito -->
+      <div class="mt-3">
+        <h4>Total: <span th:text="'S/ ' + ${total}"></span></h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iPhone Store</title>
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/celulares.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+<!-- Header -->
+<header>
+  <div class="navbar">
+    <div class="logo">
+      <img src="img/logocelu.png" alt="Phone logo">
+      <span>PhoneStore</span>
+    </div>
+    <nav>
+      <a th:href="@{/}">Comprar <i class="fas fa-shopping-cart"></i></a>
+      <a th:href="@{/nosotros}">Nosotros <i class="fas fa-star" style="color: #ffcc00;"></i></a>
+      <a href="#">Preguntas Frecuentes <i class="fas fa-question-circle" style="color: #999;"></i></a>
+      <a th:href="@{/contacto}">Contacto <i class="fas fa-phone" style="color: #4a6efb;"></i></a>
+    </nav>
+    <div class="icons">
+      <a th:href="@{/login}"><i class="fas fa-user-circle"></i></a>
+      <a href="#" class="cart-icon"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <img src="img/imgcelulares.png" alt="iPhones lineup">
+</section>
+
+<!-- Productos Section -->
+<section class="products">
+  <!-- Iterar sobre productos -->
+  <div th:each="producto : ${productos}" class="product">
+    <img th:src="${producto.imagenUrl != null ? producto.imagenUrl : '/img/default-image.png'}"
+         th:alt="${producto.nombre}">
+    <h3 th:text="${producto.nombre}"></h3>
+    <p class="new-price" th:text="'S/ ' + ${producto.precio}"></p>
+    <p th:text="${producto.capacidad} + ', ' + ${producto.color}"></p>
+    <button th:onclick="'location.href=\'' + @{/detalleProducto(id=${producto.idProducto})} + '\''">Lo Quiero</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>
+    <img src="img/logocelu.png" alt="Phone Logo">
+    <p>La revolución del iPhone usado está aquí. iPhones importados con garantía y operativos al 100%.</p>
+    <p class="font-bold">Empresa Peruana</p>
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </div>
+  <div>
+    <h4>Sobre Catapu</h4>
+    <ul>
+      <li><a href="#">Acerca de Catapu</a></li>
+      <li><a href="#">Estados de uso</a></li>
+      <li><a href="#">Envíos</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Recursos Externos</h4>
+    <ul>
+      <li><a href="#">Homologación de celulares</a></li>
+      <li><a href="#">Consulta IMEI</a></li>
+      <li><a href="#">Trabaja con nosotros</a></li>
+      <li><a href="#">Comprobantes electrónicos</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contacto</h4>
+    <ul>
+      <li><a href="#">Preguntas frecuentes</a></li>
+      <li><a href="#">Términos y condiciones</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2024 PhoneStore S.A.C. Todos los derechos reservados.</p>
+  <div class="footer-logos">
+    <a href="https://www.facebook.com" target="_blank" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+    <a href="https://www.instagram.com" target="_blank" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+    <a href="https://www.tiktok.com" target="_blank" class="me-3"><i class="fab fa-tiktok fa-2x"></i></a>
+  </div>
+</div>
+</body>
+</html>
